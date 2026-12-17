@@ -1,0 +1,103 @@
+{
+ "settings": {
+  "people": {
+   "me": {
+    "name": "Arjun",
+    "handles": [
+     "arjun.sample@example.com",
+     "+91 90000 11111",
+     "100000000000000000001"
+    ]
+   },
+   "her": {
+    "name": "Meera",
+    "handles": [
+     "meera.sample@example.com",
+     "+91 90000 22222",
+     "100000000000000000002"
+    ]
+   }
+  },
+  "stays": [
+   {
+    "who": "both",
+    "tz": "Asia/Kolkata",
+    "from": "2012-01-01"
+   },
+   {
+    "who": "me",
+    "tz": "Europe/Berlin",
+    "from": "2015-09-01"
+   },
+   {
+    "who": "her",
+    "tz": "Europe/Berlin",
+    "from": "2020-02-01"
+   }
+  ],
+  "visits": [
+   {
+    "who": "her",
+    "tz": "Europe/Berlin",
+    "from": "2016-05-10",
+    "to": "2016-06-05"
+   }
+  ]
+ },
+ "files": [
+  {
+   "path": "gmail/Takeout/Mail/All mail Including Spam and Trash.mbox",
+   "label": "gmail",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "hangouts/Takeout/Hangouts/Hangouts.json",
+   "label": "hangouts",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "hike/hike_backup.db",
+   "label": "hike",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "sametime/Chat_Meera_2012-11-05.html",
+   "label": "sametime",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "sametime/Chat_Meera_2012-12-24.html",
+   "label": "sametime",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "sms/sms-20150901.xml",
+   "label": "Redmi",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "whatsapp/pixel/WhatsApp Chat mit Meera.txt",
+   "label": "Pixel",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "whatsapp/redmi/WhatsApp Chat with Meera (2).txt",
+   "label": "Redmi",
+   "owner": "me",
+   "tz": ""
+  },
+  {
+   "path": "whatsapp/redmi/WhatsApp Chat with Meera.txt",
+   "label": "Redmi",
+   "owner": "me",
+   "tz": ""
+  }
+ ]
+}

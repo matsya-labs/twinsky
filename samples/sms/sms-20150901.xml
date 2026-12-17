@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<smses count="7">
+  <sms protocol="0" address="+91 90000 22222" date="1388889900000" type="1" subject="null" body="Battery dying, call you later" contact_name="(Unknown)" />
+  <sms protocol="0" address="+91 90000 22222" date="1388889960000" type="2" subject="null" body="ok" contact_name="(Unknown)" />
+  <sms protocol="0" address="+91 90000 22222" date="1416492600000" type="2" subject="null" body="Reached the station" contact_name="(Unknown)" />
+  <sms protocol="0" address="+91 90000 22222" date="1416492660000" type="1" subject="null" body="Coming in 10" contact_name="(Unknown)" />
+  <sms protocol="0" address="VM-HDFCBK" date="1422768600000" type="1" subject="null" body="Your OTP is 123456" contact_name="(Unknown)" />
+  <sms protocol="0" address="+91 90000 22222" date="1440958800000" type="2" subject="null" body="Boarding now. Miss you already" contact_name="(Unknown)" />
+  <mms date="1436531700000" msg_box="1" address="+91 90000 22222" m_type="132"><parts><part ct="application/smil" text="&lt;smil/&gt;" /><part ct="image/jpeg" cl="IMG_20150710_180412.jpg" name="null" /><part ct="text/plain" text="Our new curtains" /></parts></mms>
+</smses>

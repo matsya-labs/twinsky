@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F9FAFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<title>Twinsky</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="matsya.css">
+<style>
+:root {
+  --bg: var(--ml-bg-subtle); --panel: var(--ml-surface); --ink: var(--ml-text); --muted: var(--ml-text-subtle);
+  --soft: var(--ml-text-muted); --line: var(--ml-border); --accent: var(--ml-accent); --shadow: 0 1px 2px var(--ml-shadow);
+  --whatsapp: var(--ml-cat-6); --sms: var(--ml-neutral); --gtalk: var(--ml-cat-7); --hangouts: var(--ml-cat-3);
+  --email: var(--ml-cat-9); --sametime: var(--ml-cat-1); --hike: var(--ml-cat-8);
+  --head: 112px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--head) + 12px); }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Telugu", sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+
+/* ---------- header */
+header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+.bar { max-width: 1180px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 12px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; color: inherit; text-decoration: none; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+.brand b { font-size: 19px; letter-spacing: .01em; }
+.brand small { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabs { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--ml-bg-hover); flex: none; }
+.tabs button { border: 0; background: none; padding: 5px 14px; border-radius: 999px; cursor: pointer; color: var(--soft); }
+.tabs button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); font-weight: 600; }
+.tools { max-width: 1180px; margin: 0 auto; padding: 0 16px 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#q { flex: 1 1 220px; min-width: 0; max-width: 340px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.pillsel, .toggle { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); cursor: pointer; }
+.toggle { display: inline-flex; gap: 6px; align-items: center; user-select: none; }
+#jump { display: none; }
+.chips { max-width: 1180px; margin: 0 auto; padding: 0 16px 10px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.chip { --c: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; flex: none;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); background: color-mix(in srgb, var(--c) 10%, var(--panel));
+  cursor: pointer; font-size: 13px; user-select: none; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.chip.off { opacity: .45; text-decoration: line-through; }
+.chip small { color: var(--muted); }
+
+/* ---------- timeline */
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 250px 1fr; gap: 24px; padding: 0 16px; }
+aside { position: sticky; top: var(--head); align-self: start; max-height: calc(100vh - var(--head)); overflow: auto; padding: 14px 0 24px; }
+.year { margin-bottom: 10px; }
+.year b { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.mo { aspect-ratio: 1; border-radius: 3px; border: 0; padding: 0; cursor: pointer;
+  background: color-mix(in srgb, var(--accent) calc(var(--v) * 85%), var(--ml-bg-hover)); }
+.mo.empty { background: transparent; outline: 1px dashed var(--line); cursor: default; }
+.mo.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.results { display: none; }
+aside.searching .results { display: block; }
+aside.searching .rail { display: none; }
+.hit { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+.hit:hover { background: var(--panel); }
+.hit small { display: block; color: var(--muted); font-size: 12px; }
+mark { background: var(--ml-highlight-bg); color: inherit; border-radius: 2px; outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+
+#viewThread main { min-width: 0; padding: 8px 0 60vh; }
+.thread { max-width: 760px; }
+.earlier { display: block; margin: 12px auto; border: 1px dashed var(--line); background: none; border-radius: 999px; padding: 6px 14px; color: var(--muted); cursor: pointer; }
+.month-title { position: sticky; top: calc(var(--head) + 6px); z-index: 2; text-align: center; margin: 22px 0 6px; pointer-events: none; }
+.month-title span { background: var(--ml-primary); color: var(--ml-on-primary); padding: 3px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; }
+.day { text-align: center; margin: 18px 0 8px; color: var(--muted); font-size: 13px; }
+.day b { color: var(--ink); font-weight: 600; }
+.day .apart { display: block; font-size: 12px; }
+.row { display: flex; margin: 3px 0; }
+.row.me { justify-content: flex-end; }
+.msg { --c: var(--muted); max-width: min(78%, 560px); padding: 7px 11px 5px; border-radius: 14px; cursor: pointer;
+  background: color-mix(in srgb, var(--c) 9%, var(--panel)); box-shadow: var(--shadow);
+  border: 1px solid color-mix(in srgb, var(--c) 18%, var(--line)); }
+.her .msg { border-left: 3px solid var(--c); border-top-left-radius: 4px; }
+.me .msg { border-right: 3px solid var(--c); border-top-right-radius: 4px; }
+.msg .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg .meta { display: flex; justify-content: flex-end; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.msg .meta .src { color: var(--c); font-weight: 600; }
+.msg.dup { opacity: .5; border-style: dashed; }
+.msg .subject { font-weight: 600; margin-bottom: 4px; }
+.msg .info { display: none; white-space: pre-line; font-size: 12px; color: var(--soft); border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+.msg.open .info { display: block; }
+.media { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 2px 0 4px; border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 14%, var(--bg)); font-size: 13px; color: var(--muted); }
+.deleted { font-style: italic; color: var(--muted); }
+.center { justify-content: center; }
+.pill { --c: var(--muted); font-size: 12px; color: var(--muted); padding: 3px 12px; border-radius: 999px; text-align: center;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); background: var(--panel); }
+.flash .msg, .flash .pill { animation: flash 1.6s ease-out; }
+@keyframes flash { 0%, 30% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: var(--shadow); } }
+.empty-state { margin: 48px auto; max-width: 560px; padding: 24px; border: 1px dashed var(--line); border-radius: 12px; color: var(--soft); text-align: center; }
+.empty-state h2 { color: var(--ink); margin: 0 0 8px; font-size: 18px; }
+
+/* ---------- setup */
+#viewSetup { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 4px; font-size: 17px; }
+.card h2 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.card h3 { margin: 16px 0 6px; font-size: 14px; color: var(--soft); }
+.hint { color: var(--soft); font-size: 13px; margin: 0 0 12px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 12px; margin: 0; min-width: 0; }
+legend { padding: 0 4px; font-weight: 600; font-size: 14px; }
+label.field { display: block; font-size: 13px; color: var(--soft); margin-top: 8px; }
+.field input, .field textarea, .field select, .inline input, .inline select {
+  display: block; width: 100%; margin-top: 3px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--ml-bg); color: var(--ink); }
+.field textarea { resize: vertical; min-height: 84px; font-size: 14px; }
+.place { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.place:last-of-type { border-bottom: 0; }
+.place .inline { font-size: 12px; color: var(--muted); flex: 1 1 130px; min-width: 0; }
+.place .inline.zone { flex: 2 1 190px; }
+.place .where { font-size: 12px; color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--panel); cursor: pointer; font-weight: 500; text-decoration: none; color: var(--ink); }
+.btn:hover { background: var(--ml-bg-hover); }
+.btn.primary { background: var(--ml-primary); color: var(--ml-on-primary); border-color: var(--ml-primary); }
+.btn.primary:hover { background: var(--ml-primary-hover); }
+.btn.danger { color: var(--ml-danger); border-color: color-mix(in srgb, var(--ml-danger) 40%, var(--line)); }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.icon-btn { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 6px 8px; border-radius: 8px; font-size: 16px; line-height: 1; }
+.icon-btn:hover { background: var(--ml-bg-hover); color: var(--ml-danger); }
+.drop { border: 2px dashed var(--line); border-radius: 12px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px; }
+.drop.over { border-color: var(--accent); background: var(--ml-highlight-bg); color: var(--ml-highlight-text); }
+.status { font-size: 13px; color: var(--soft); min-height: 1.2em; margin: 6px 0; }
+.summary { padding: 10px 12px; border-radius: 10px; background: var(--ml-highlight-bg); color: var(--ml-highlight-text); font-size: 14px; margin: 8px 0 12px;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.file { --c: var(--muted); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.file .head { display: flex; gap: 8px; align-items: start; }
+.file .name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 14px; }
+.file .name small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.file .facts { font-size: 13px; color: var(--soft); margin: 4px 0; }
+.file .note { font-size: 13px; margin: 4px 0; padding: 6px 8px; border-radius: 8px; background: var(--ml-bg-subtle); color: var(--soft); }
+.file .note.warn { background: var(--ml-warn-soft); color: var(--ml-warn); }
+.file .fix { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; margin-top: 4px; }
+.file .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.file .opts .inline { font-size: 12px; color: var(--muted); }
+.private { font-size: 13px; color: var(--ml-success); background: var(--ml-success-soft); border-radius: 10px; padding: 8px 12px; margin-bottom: 16px; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 24px; }
+#toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; max-width: calc(100% - 32px);
+  background: var(--ml-primary); color: var(--ml-on-primary); padding: 9px 16px; border-radius: 999px; font-size: 14px; box-shadow: 0 4px 16px var(--ml-shadow);
+  opacity: 0; pointer-events: none; transition: opacity .2s; }
+#toast.show { opacity: 1; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: static; max-height: none; padding: 0; }
+  aside .rail { display: none; }
+  #jump { display: block; flex: 1 1 0; min-width: 0; }
+  #persp { flex: 1 1 0; min-width: 0; }
+  .tools { gap: 6px; }
+  .pillsel, .toggle { font-size: 13px; padding: 5px 8px; }
+  #q { max-width: none; flex-basis: 100%; }
+  .msg { max-width: 88%; }
+  .two, .file .opts { grid-template-columns: 1fr; }
+  .brand small { max-width: 46vw; }
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <a class="brand" href="./"><img src="icon.svg" alt=""><span><b>Twinsky</b><small id="subtitle">Two skies, one thread</small></span></a>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabThread" role="tab" aria-selected="true" aria-controls="viewThread">Timeline</button>
+      <button id="tabSetup" role="tab" aria-selected="false" aria-controls="viewSetup">Setup</button>
+    </nav>
+  </div>
+  <div class="tools" id="tools">
+    <input id="q" type="search" placeholder="Search everything…" autocomplete="off" aria-label="Search">
+    <select id="persp" class="pillsel" aria-label="Which clock to show times in">
+      <option value="sender">Sender's time</option>
+      <option value="me">First person's time</option>
+      <option value="her">Second person's time</option>
+    </select>
+    <select id="jump" class="pillsel" aria-label="Jump to month"></select>
+    <label class="toggle"><input type="checkbox" id="dups"> Duplicates</label>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<section id="viewThread" role="tabpanel" aria-labelledby="tabThread">
+  <div class="layout">
+    <aside id="aside"><div class="rail" id="rail"></div><div class="results" id="results"></div></aside>
+    <main><div class="thread" id="thread"></div></main>
+  </div>
+</section>
+
+<section id="viewSetup" role="tabpanel" aria-labelledby="tabSetup" hidden>
+  <p class="private">🔒 Everything stays on this device. Files are read here and nothing is uploaded.</p>
+
+  <section class="card">
+    <h2>1 · You two</h2>
+    <p class="hint">Every name, email address, phone number or account id either of you used, one per line.
+      WhatsApp uses the contact name saved on the exporting phone, emoji included. Phone numbers match on
+      their last 10 digits, so +91 or 0 in front does not matter.</p>
+    <div class="two">
+      <fieldset><legend>First person (you)</legend>
+        <label class="field">Name <input id="meName" autocomplete="off"></label>
+        <label class="field">Other names, emails, phone numbers <textarea id="meHandles" rows="4" placeholder="name@gmail.com&#10;+91 98…&#10;Name as saved on the other phone"></textarea></label>
+      </fieldset>
+      <fieldset><legend>Second person</legend>
+        <label class="field">Name <input id="herName" autocomplete="off"></label>
+        <label class="field">Other names, emails, phone numbers <textarea id="herHandles" rows="4" placeholder="name@gmail.com&#10;+91 98…&#10;Name as saved on the other phone"></textarea></label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Where you lived</h2>
+    <p class="hint">Used to show each message in the sender's local time and to work out the timezone of
+      WhatsApp exports. Add each move, and visits in between as well as you remember them.</p>
+    <h3>Moves</h3>
+    <div id="stays"></div>
+    <div class="actions"><button class="btn small" id="addStay">+ Add a move</button></div>
+    <h3>Visits</h3>
+    <div id="visits"></div>
+    <div class="actions"><button class="btn small" id="addVisit">+ Add a visit</button></div>
+    <datalist id="zones"></datalist>
+  </section>
+
+  <section class="card">
+    <h2>3 · Chat files</h2>
+    <p class="hint">WhatsApp "Export chat" .txt or .zip · Google Takeout .zip, .mbox (Gmail and Google Talk) and
+      Hangouts.json · "SMS Backup &amp; Restore" .xml · Sametime .html · single .eml mails. Fill in step 1 first:
+      mail and SMS files keep only what involves the addresses and numbers listed there.</p>
+    <div class="actions">
+      <label class="btn primary" id="pickFilesBtn">Add files<input type="file" id="pickFiles" multiple hidden></label>
+      <label class="btn" id="pickFolderBtn">Add a folder<input type="file" id="pickFolder" webkitdirectory hidden></label>
+      <button class="btn" id="trySamples">Try the samples</button>
+    </div>
+    <div class="drop" id="drop">or drop files and folders here</div>
+    <p class="status" id="progress" role="status"></p>
+    <div id="summary"></div>
+    <div id="fileList"></div>
+  </section>
+
+  <section class="card">
+    <h2>Data on this device</h2>
+    <p class="hint">A backup holds your settings and the messages read from your files. Use it to move
+      everything to another device, for example from the laptop to the phone. It is not encrypted: keep it private.</p>
+    <div class="actions">
+      <button class="btn" id="exportBtn">Save a backup</button>
+      <label class="btn">Load a backup<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <button class="btn danger" id="wipeBtn">Delete everything</button>
+    </div>
+  </section>
+  <footer id="version"></footer>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

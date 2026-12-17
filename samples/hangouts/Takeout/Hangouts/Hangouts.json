@@ -1,0 +1,278 @@
+{
+ "conversations": [
+  {
+   "conversation": {
+    "conversation": {
+     "participant_data": [
+      {
+       "id": {
+        "gaia_id": "100000000000000000001"
+       },
+       "fallback_name": "Arjun"
+      },
+      {
+       "id": {
+        "gaia_id": "100000000000000000002"
+       },
+       "fallback_name": "Meera"
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000002",
+      "chat_id": "100000000000000000002"
+     },
+     "timestamp": "1363768201000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Did you book the tickets for Goa?"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000001",
+      "chat_id": "100000000000000000001"
+     },
+     "timestamp": "1363768271000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Booking now, Friday night bus"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000002",
+      "chat_id": "100000000000000000002"
+     },
+     "timestamp": "1363768321000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Window seat please"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000001",
+      "chat_id": "100000000000000000001"
+     },
+     "timestamp": "1363768401000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Done. Seats 11 & 12"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000001",
+      "chat_id": "100000000000000000001"
+     },
+     "timestamp": "1370872800000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Check out this photo from Goa"
+        }
+       ],
+       "attachment": [
+        {
+         "embed_item": {
+          "type": [
+           "PLUS_PHOTO"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000002",
+      "chat_id": "100000000000000000002"
+     },
+     "timestamp": "1370872920000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "We look so tanned!"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000002",
+      "chat_id": "100000000000000000002"
+     },
+     "timestamp": "1378089000000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Happy anniversary of our first chat ❤️"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000001",
+      "chat_id": "100000000000000000001"
+     },
+     "timestamp": "1378089300000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Love you"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000001",
+      "chat_id": "100000000000000000001"
+     },
+     "timestamp": "1389544200000000",
+     "event_type": "HANGOUT_EVENT",
+     "hangout_event": {
+      "event_type": "END_HANGOUT",
+      "hangout_duration_secs": "840",
+      "media_type": "AUDIO_VIDEO"
+     }
+    }
+   ]
+  },
+  {
+   "conversation": {
+    "conversation": {
+     "participant_data": [
+      {
+       "id": {
+        "gaia_id": "100000000000000000001"
+       },
+       "fallback_name": "Arjun"
+      },
+      {
+       "id": {
+        "gaia_id": "100000000000000000002"
+       },
+       "fallback_name": "Meera"
+      },
+      {
+       "id": {
+        "gaia_id": "100000000000000000003"
+       },
+       "fallback_name": "Ravi"
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000001",
+      "chat_id": "100000000000000000001"
+     },
+     "timestamp": "1372660200000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Group lunch?"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "conversation": {
+    "conversation": {
+     "participant_data": [
+      {
+       "id": {
+        "gaia_id": "100000000000000000001"
+       },
+       "fallback_name": "Arjun"
+      },
+      {
+       "id": {
+        "gaia_id": "100000000000000000003"
+       },
+       "fallback_name": "Ravi"
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "sender_id": {
+      "gaia_id": "100000000000000000001",
+      "chat_id": "100000000000000000001"
+     },
+     "timestamp": "1372768200000000",
+     "event_type": "REGULAR_CHAT_MESSAGE",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "See you at cricket"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

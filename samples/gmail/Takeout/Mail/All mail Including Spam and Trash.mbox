@@ -1,0 +1,138 @@
+From MAILER-DAEMON Wed Dec 16 08:36:29 2026
+From: Arjun <arjun.sample@example.com>
+To: Meera <meera.sample@example.com>
+Subject: Chat with Meera
+Date: Tue, 15 Jan 2013 21:10:00 +0530
+X-Gmail-Labels: Chat
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="===============2326599064732191348=="
+
+--===============2326599064732191348==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Arjun: Did you reach home?
+Meera: Yes, mom made biryani
+Arjun: Save some for me 😄
+Meera: No promises
+
+--===============2326599064732191348==
+Content-Type: text/xml; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<con:conversation xmlns:con=3D"google:archive:conversation"><cli:message to=
+=3D"meera.sample@example.com" iconset=3D"classic" from=3D"arjun.sample@exampl=
+e.com/gmail.ABC" int:cid=3D"1" int:sequence-no=3D"1" int:time-stamp=3D"135826=
+4400000" xmlns:cli=3D"jabber:client" xmlns:int=3D"google:internal"><cli:body>=
+Did you reach home?</cli:body><time ms=3D"1358264400000" xmlns=3D"google:time=
+stamp"/></cli:message><cli:message to=3D"arjun.sample@example.com" iconset=3D=
+"classic" from=3D"meera.sample@example.com/gmail.ABC" int:cid=3D"1" int:seque=
+nce-no=3D"2" int:time-stamp=3D"1358264490000" xmlns:cli=3D"jabber:client" xml=
+ns:int=3D"google:internal"><cli:body>Yes, mom made biryani</cli:body><time ms=
+=3D"1358264490000" xmlns=3D"google:timestamp"/></cli:message><cli:message to=
+=3D"meera.sample@example.com" iconset=3D"classic" from=3D"arjun.sample@exampl=
+e.com/gmail.ABC" int:cid=3D"1" int:sequence-no=3D"3" int:time-stamp=3D"135826=
+4520000" xmlns:cli=3D"jabber:client" xmlns:int=3D"google:internal"><cli:body>=
+Save some for me =F0=9F=98=84</cli:body><time ms=3D"1358264520000" xmlns=3D"g=
+oogle:timestamp"/></cli:message><cli:message to=3D"arjun.sample@example.com" =
+iconset=3D"classic" from=3D"meera.sample@example.com/gmail.ABC" int:cid=3D"1"=
+ int:sequence-no=3D"4" int:time-stamp=3D"1358264625000" xmlns:cli=3D"jabber:c=
+lient" xmlns:int=3D"google:internal"><cli:body>No promises</cli:body><time ms=
+=3D"1358264625000" xmlns=3D"google:timestamp"/></cli:message></con:conversati=
+on>
+
+--===============2326599064732191348==--
+
+From MAILER-DAEMON Wed Dec 16 08:36:29 2026
+From: Arjun <arjun.sample@example.com>
+To: Meera <meera.sample@example.com>
+Subject: Chat with Meera
+Date: Wed, 20 Mar 2013 14:00:00 +0530
+X-Gmail-Labels: Chat
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="===============1935081728745848869=="
+
+--===============1935081728745848869==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Meera: Did you book the tickets for Goa?
+Arjun: Booking now, Friday night bus
+Meera: Window seat please
+Arjun: Done. Seats 11 & 12
+
+--===============1935081728745848869==
+Content-Type: text/xml; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<con:conversation xmlns:con=3D"google:archive:conversation"><cli:message to=
+=3D"arjun.sample@example.com" iconset=3D"classic" from=3D"meera.sample@exampl=
+e.com/gmail.ABC" int:cid=3D"1" int:sequence-no=3D"1" int:time-stamp=3D"136376=
+8200000" xmlns:cli=3D"jabber:client" xmlns:int=3D"google:internal"><cli:body>=
+Did you book the tickets for Goa?</cli:body><time ms=3D"1363768200000" xmlns=
+=3D"google:timestamp"/></cli:message><cli:message to=3D"meera.sample@example.=
+com" iconset=3D"classic" from=3D"arjun.sample@example.com/gmail.ABC" int:cid=
+=3D"1" int:sequence-no=3D"2" int:time-stamp=3D"1363768270000" xmlns:cli=3D"ja=
+bber:client" xmlns:int=3D"google:internal"><cli:body>Booking now, Friday nigh=
+t bus</cli:body><time ms=3D"1363768270000" xmlns=3D"google:timestamp"/></cli:=
+message><cli:message to=3D"arjun.sample@example.com" iconset=3D"classic" from=
+=3D"meera.sample@example.com/gmail.ABC" int:cid=3D"1" int:sequence-no=3D"3" i=
+nt:time-stamp=3D"1363768320000" xmlns:cli=3D"jabber:client" xmlns:int=3D"goog=
+le:internal"><cli:body>Window seat please</cli:body><time ms=3D"1363768320000=
+" xmlns=3D"google:timestamp"/></cli:message><cli:message to=3D"meera.sample@e=
+xample.com" iconset=3D"classic" from=3D"arjun.sample@example.com/gmail.ABC" i=
+nt:cid=3D"1" int:sequence-no=3D"4" int:time-stamp=3D"1363768400000" xmlns:cli=
+=3D"jabber:client" xmlns:int=3D"google:internal"><cli:body>Done. Seats 11 &am=
+p; 12</cli:body><time ms=3D"1363768400000" xmlns=3D"google:timestamp"/></cli:=
+message></con:conversation>
+
+--===============1935081728745848869==--
+
+From MAILER-DAEMON Wed Dec 16 08:36:29 2026
+From: Arjun <arjun.sample@example.com>
+To: Meera <meera.sample@example.com>
+Subject: Flat in Munich =?utf-8?b?4oCT?= options
+Date: Sat, 03 Sep 2016 22:15:00 +0200
+X-Gmail-Labels: Inbox,Important
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Hi,
+
+found three flats near Sendlinger Tor. The second one has a balcony 🌿
+
+Let's call tomorrow?
+
+A
+
+From MAILER-DAEMON Wed Dec 16 08:36:29 2026
+From: Meera <meera.sample@example.com>
+To: Arjun <arjun.sample@example.com>
+Subject: Re: Flat in Munich =?utf-8?b?4oCT?= options
+Date: Sun, 04 Sep 2016 09:40:00 +0530
+X-Gmail-Labels: Inbox,Important
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Balcony one!! Definitely.
+
+On Sat, 3 Sep 2016 at 22:15, Arjun <arjun.sample@example.com> wrote:
+> Hi,
+>
+> found three flats near Sendlinger Tor.
+
+From MAILER-DAEMON Wed Dec 16 08:36:29 2026
+From: news@example.com
+To: arjun.sample@example.com
+Subject: Weekly deals
+Date: Mon, 05 Sep 2016 07:00:00 +0200
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Buy things
+
