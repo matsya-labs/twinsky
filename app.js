@@ -2,7 +2,7 @@
 import * as E from "./engine.js";
 import { Viewer, esc, placeName } from "./viewer.js";
 
-const APP_VERSION = "0.1.0";
+const APP_VERSION = "0.1.1";
 const $ = id => document.getElementById(id);
 const FORMAT = { whatsapp: "WhatsApp chat", sms: "SMS backup", mbox: "Mailbox (Gmail / Google Talk)", eml: "Email",
   hangouts: "Hangouts", sametime: "Sametime transcript", encrypted: "Encrypted file", binary: "Unknown file",
